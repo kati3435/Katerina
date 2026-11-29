@@ -181,6 +181,39 @@
     @media(max-width:640px){.katerina-messenger-contact{padding:26px 14px}.katerina-messenger-button{width:100%;max-width:400px;font-size:15px}}
     @media(prefers-reduced-motion:reduce){.katerina-messenger-button{transition:none}}
   </style>
+
+<style>
+/* Вълшебна чаша: изолирани стилове, без намеса в оформлението и шрифтовете на сайта. */
+.magic-coffee-section{scroll-margin-top:90px}
+.magic-coffee-shell{position:relative;overflow:hidden;max-width:990px;margin:0 auto;padding:26px 22px 23px;background:linear-gradient(145deg,#fffaf6,#fbece5 57%,#fff8ee);border:1px solid #ead4c6;border-radius:24px;box-shadow:0 8px 26px rgba(93,50,49,.1);text-align:center}
+.magic-coffee-shell:before,.magic-coffee-shell:after{content:"✧";position:absolute;top:12px;color:#cfad82;font-size:29px;opacity:.75;pointer-events:none}
+.magic-coffee-shell:before{left:23px}.magic-coffee-shell:after{right:23px}
+.magic-coffee-kicker{margin:0 0 12px;font-size:11px;letter-spacing:.17em;font-weight:700;color:#aa7b3e}
+.magic-coffee-cup{position:relative;display:block;width:min(100%,320px);margin:0 auto;padding:0;border:0;background:transparent;appearance:none;cursor:pointer;filter:drop-shadow(0 14px 14px rgba(104,64,60,.21));transition:transform .22s,filter .22s}
+.magic-coffee-cup:hover{transform:translateY(-4px);filter:drop-shadow(0 17px 20px rgba(104,64,60,.35))}
+.magic-coffee-cup:active{transform:scale(.98)}
+.magic-coffee-cup:focus-visible{outline:3px solid #b77728;outline-offset:5px;border-radius:50%}
+.magic-coffee-cup svg{pointer-events:none;display:block;width:100%;height:auto}
+.magic-coffee-symbol{pointer-events:none;position:absolute;top:49%;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;min-width:64px;min-height:64px;font-size:51px;opacity:0;filter:drop-shadow(1px 2px 2px rgba(50,27,27,.5))}
+.magic-coffee-symbol.is-revealed{opacity:1;animation:magic-coffee-symbol-reveal .36s ease both}
+@keyframes magic-coffee-symbol-reveal{from{transform:translate(-50%,-50%) scale(.7);opacity:0}to{transform:translate(-50%,-50%) scale(1.16);opacity:1}}
+.magic-coffee-caption{font:700 23px "Caveat","Trebuchet MS",cursive;color:#89534e;margin:-3px auto 8px}
+.magic-coffee-reading{max-width:680px;margin:19px auto 0;padding:21px 23px;background:#fffdfa;border:1px solid #e4cbb8;border-radius:20px;box-shadow:0 2px 10px rgba(124,81,64,.06);text-align:center}
+.magic-coffee-reading[hidden]{display:none!important}
+.magic-coffee-overline{margin:0 0 5px;font-size:11px;letter-spacing:.15em;font-weight:700;color:#aa7b3e}
+.magic-coffee-reading h3{font:700 37px/1.1 "Caveat","Trebuchet MS",cursive;color:#743749;margin:3px 0 9px}
+.magic-coffee-meaning{font-size:14px;line-height:1.72;color:#65494d;margin:0}
+.magic-coffee-reflection{font-size:13px;line-height:1.5;color:#99713e;font-weight:700;margin:12px 0 0}
+.magic-coffee-note{font-size:11px;line-height:1.55;color:#8b7371;max-width:710px;margin:20px auto 0}
+.magic-coffee-bottom{max-width:900px;margin:20px auto 0;text-align:center}
+.magic-coffee-bottom h3{font:700 30px/1.1 "Caveat","Trebuchet MS",cursive;color:#773d48;margin:0 0 7px}
+.magic-coffee-bottom p{font-size:13px;color:#7c6265;margin:0 0 14px}
+.magic-coffee-services{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 22px;border-radius:25px;background:#803849;color:#fff!important;text-decoration:none;font-size:13px;font-weight:700}
+.magic-coffee-services:hover{background:#68253a}
+.magic-coffee-services:focus-visible{outline:3px solid #b77728;outline-offset:4px}
+@media(max-width:580px){.magic-coffee-shell{padding:23px 13px 20px;border-radius:19px}.magic-coffee-shell:before,.magic-coffee-shell:after{display:none}.magic-coffee-cup{max-width:265px}.magic-coffee-reading{padding:17px 13px}.magic-coffee-bottom h3{font-size:27px}}
+@media(prefers-reduced-motion:reduce){.magic-coffee-cup{transition:none}.magic-coffee-symbol.is-revealed{animation:none}}
+</style>
 </head>
 <body>
   <svg class="svg-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -261,6 +294,52 @@
           <a class="tarot-draw-personal" href="#poruchai">Лично Таро тълкуване →</a>
         </div>
         <p class="tarot-draw-disclaimer">Тълкуванията са символични, за забавление и личен размисъл. Не са сигурна прогноза за бъдещето или професионален съвет. Изборът е случаен.</p>
+      </div>
+    </section>
+
+
+    <section class="section magic-coffee-section wrap" id="chasha-simvoli" aria-labelledby="magic-coffee-heading">
+      <h2 class="section-title" id="magic-coffee-heading"><span>✦</span> Вълшебната чаша на Катерина <span>✦</span></h2>
+      <p class="section-lede">Какво се крие в чашата ти? Докосни я и открий символичното си послание!</p>
+      <div class="magic-coffee-shell">
+        <p class="magic-coffee-kicker">✧ БЕЗПЛАТНО КАФЕНО ПОСЛАНИЕ ✧</p>
+        <button type="button" class="magic-coffee-cup" id="magic-coffee-tap" aria-label="Щракни върху чашата, за да се появи символ и неговото тълкуване" aria-describedby="magic-coffee-caption">
+          <svg viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <defs>
+              <radialGradient id="magic-coffee-plate" cx="42%" cy="40%" r="70%"><stop offset="0" stop-color="#fffdf4"/><stop offset=".69" stop-color="#e8d9cd"/><stop offset=".9" stop-color="#fdf8f3"/><stop offset="1" stop-color="#bca99d"/></radialGradient>
+              <radialGradient id="magic-coffee-liquid" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#7b4834"/><stop offset=".50" stop-color="#583122"/><stop offset=".86" stop-color="#3c241f"/><stop offset="1" stop-color="#1e1719"/></radialGradient>
+              <radialGradient id="magic-coffee-cream" cx="50%" cy="50%" r="65%"><stop offset="0" stop-color="#fffef8"/><stop offset=".78" stop-color="#eee0d3"/><stop offset=".96" stop-color="#c5ab9b"/><stop offset="1" stop-color="#fef9f2"/></radialGradient>
+              <filter id="magic-coffee-blur"><feGaussianBlur stdDeviation="2"/></filter>
+            </defs>
+            <ellipse cx="183" cy="185" rx="158" ry="154" fill="#826252" opacity=".10" filter="url(#magic-coffee-blur)"/>
+            <ellipse cx="174" cy="173" rx="159" ry="158" fill="url(#magic-coffee-plate)" stroke="#c2a28f" stroke-width="2"/>
+            <ellipse cx="174" cy="173" rx="142" ry="141" fill="none" stroke="#fff9ec" stroke-width="4"/>
+            <ellipse cx="174" cy="173" rx="123" ry="124" fill="url(#magic-coffee-cream)" stroke="#bba494" stroke-width="3"/>
+            <path d="M292 126c30-5 47 14 47 45 0 32-19 52-49 44" fill="none" stroke="#d9c1b0" stroke-width="26" stroke-linecap="round"/>
+            <path d="M299 132c24-4 36 9 36 38 0 25-12 39-39 40" fill="none" stroke="#fffdf5" stroke-width="11" stroke-linecap="round"/>
+            <circle cx="174" cy="173" r="109" fill="url(#magic-coffee-liquid)"/>
+            <circle cx="174" cy="173" r="111" fill="none" stroke="#f3e9d6" stroke-width="8"/>
+            <circle cx="174" cy="173" r="104" fill="none" stroke="#c8ac91" stroke-width="2" opacity=".85"/>
+            <path d="M96 120c21-29 54-47 80-44M105 234c28 31 68 44 110 23M238 111c22 23 27 53 23 84" fill="none" stroke="#a87852" stroke-width="2.4" opacity=".6" stroke-linecap="round"/>
+            <path d="M86 173c9-10 17-4 25-14 5-6 10-24 14-18 8 13-9 26-1 36 13 15 9 32 6 43M219 230c6-18 18-14 25-33 7-22-7-34-2-53" fill="none" stroke="#bc8758" stroke-width="3" opacity=".68"/>
+            <g fill="#ab7b50" opacity=".85"><circle cx="97" cy="191" r="2.6"/><circle cx="118" cy="108" r="2.3"/><circle cx="211" cy="92" r="2.8"/><circle cx="241" cy="148" r="2.4"/><circle cx="235" cy="221" r="2"/><circle cx="143" cy="259" r="2.7"/><circle cx="106" cy="229" r="2.2"/><circle cx="153" cy="98" r="2"/><circle cx="201" cy="251" r="3"/><circle cx="268" cy="179" r="2.1"/></g>
+            <path d="M140 134q18-17 37-6t31-1q-3 17-22 23t-24 25q-10-7-11-17t-11-24z" fill="#967150" opacity=".28"/>
+          </svg>
+          <span class="magic-coffee-symbol" id="magic-coffee-symbol" aria-hidden="true"></span>
+        </button>
+        <p class="magic-coffee-caption" id="magic-coffee-caption">☝️ Щракни върху чашата!</p>
+        <div class="magic-coffee-reading" id="magic-coffee-reading" role="status" aria-live="polite" aria-atomic="true" hidden>
+          <p class="magic-coffee-overline">✦ ТВОЕТО КАФЕНО ПОСЛАНИЕ ✦</p>
+          <h3 id="magic-coffee-title"></h3>
+          <p class="magic-coffee-meaning" id="magic-coffee-meaning"></p>
+          <p class="magic-coffee-reflection" id="magic-coffee-reflection"></p>
+        </div>
+        <p class="magic-coffee-note">Безплатна игра с 10 символа от традиционното гледане на кафе — за забавление и личен размисъл. Не представлява действително разчитане на снимка на чаша или сигурно предсказание.</p>
+        <div class="magic-coffee-bottom">
+          <h3>Хареса ли ти посланието? ❤️</h3>
+          <p>Открий още в „Кафе и Таро с Катерина“.</p>
+          <a class="magic-coffee-services" href="#uslugi">Разгледай услугите →</a>
+        </div>
       </div>
     </section>
 
@@ -469,7 +548,7 @@
 
     <section class="legal-notes wrap" id="uslovia"><details><summary>Условия за заявка и информация за поверителност</summary><p><strong>Контакт:</strong> Катерина — <a href="mailto:magkaterina@abv.bg">magkaterina@abv.bg</a>. При заявка се събират име, имейл, избрана услуга, съобщение и снимки на чашата, ако ги прикачите. Данните се използват за отговор на запитването и за организиране на заявената услуга. Предоставят се на външния доставчик на формата <a href="https://formsubmit.app/" target="_blank" rel="noopener noreferrer">FormSubmit.app</a>, който обработва и съхранява изпратената информация според настройките на акаунта и собствените си условия. Формулярът сам по себе си не извършва плащане и не събира данни за банкови карти. Данните за банков превод се изпращат отделно по имейл след потвърждение. Цената и начинът на плащане се потвърждават по имейл. За достъп, корекция или изтриване на предоставени данни, както и за информация за срока на съхранение, пишете на посочения имейл. <a href="https://formsubmit.app/legal/dpa" target="_blank" rel="noopener noreferrer">Информация за обработването на данните от FormSubmit.app</a>.</p></details></section>
   </main>
-  <footer class="footer"><div class="wrap footer-inner"><a class="brand" href="#nachalo"><svg class="brand-icon"><use href="#i-cup"/></svg><span>Кафе и Таро<br><em>с Катерина</em></span></a><div class="footer-links"><p>✉ &nbsp; Имейл за връзка: <a href="mailto:magkaterina@abv.bg">magkaterina@abv.bg</a></p><a href="#sanovnik">Съновник</a><span> | </span><a href="#izberi-karta">Избери карта Таро</a><span> | </span><a href="/sanovnik.html">Значение на сънищата</a><span> | </span><a href="#uslovia">Условия за поръчка</a><span> | </span><a href="#uslovia">Поверителност</a><span> | </span><a href="#social">Facebook и YouTube</a></div><span class="footer-heart">♡</span></div><p class="disclaimer wrap">* Цените са посочени в услугите. Начинът на плащане и срокът се уточняват при потвърждение на заявката. Услугите не заместват медицински, психологически, правен или финансов съвет.</p></footer>
+  <footer class="footer"><div class="wrap footer-inner"><a class="brand" href="#nachalo"><svg class="brand-icon"><use href="#i-cup"/></svg><span>Кафе и Таро<br><em>с Катерина</em></span></a><div class="footer-links"><p>✉ &nbsp; Имейл за връзка: <a href="mailto:magkaterina@abv.bg">magkaterina@abv.bg</a></p><a href="#sanovnik">Съновник</a><span> | </span><a href="#izberi-karta">Избери карта Таро</a><span> | </span><a href="#chasha-simvoli">Вълшебната чаша</a><span> | </span><a href="/sanovnik.html">Значение на сънищата</a><span> | </span><a href="#uslovia">Условия за поръчка</a><span> | </span><a href="#uslovia">Поверителност</a><span> | </span><a href="#social">Facebook и YouTube</a></div><span class="footer-heart">♡</span></div><p class="disclaimer wrap">* Цените са посочени в услугите. Начинът на плащане и срокът се уточняват при потвърждение на заявката. Услугите не заместват медицински, психологически, правен или финансов съвет.</p></footer>
   <script>
 'use strict';
 // Заявките се изпращат до FormSubmit.app чрез HTTPS. Плащания не се обработват на сайта.
@@ -818,6 +897,55 @@ for (const [platform, address] of Object.entries(socialLinks)) {
   }
 }
 
+</script>
+
+<script>
+/* Вълшебна чаша: 10 символа без повторение в една поредица, без изпращане на данни. */
+(() => {
+  'use strict';
+  const symbols = [["Сърцето","❤️","Сърце — любов и близост","Сърцето в кафето традиционно се свързва с обич, топли чувства и важни отношения. То може символично да те покани да бъдеш по-открита към хората, които цениш, и към собствените си емоции.","💌 Въпрос към теб: На кого би искала да покажеш повече нежност?"],["Птицата","🕊️","Птица — новини и свобода","Птицата е образ на движение, лекота и вести. В традиционните тълкувания тя се свързва с ново съобщение или разговор. Може да ти напомни, че е време да изкажеш мислите си и да потърсиш свежа гледна точка.","💌 Въпрос към теб: Какъв разговор отлагаш, а би ти донесъл яснота?"],["Ключът","🗝️","Ключ — нова възможност","Ключът символизира отваряне на врати, решение на загадка и лична находчивост. Понякога най-важната врата се отваря, когато повярваме в уменията си и направим първата стъпка.","💌 Въпрос към теб: Каква възможност вече е пред теб, но още не си опитала?"],["Пътят","🛤️","Път — избор и промяна","Пътят е символ на движение и нови посоки. Не е задължително да означава истинско пътуване — може да напомня за предстоящ избор или промяна в начина, по който виждаш ежедневието си.","💌 Въпрос към теб: Коя следваща стъпка усещаш като най-естествена?"],["Звездата","⭐","Звезда — надежда и вдъхновение","Звездата в чашата често се възприема като светъл символ на надежда, мечти и вътрешна увереност. Тя насърчава да забелязваш малките добри неща и да не се отказваш от важното за теб.","💌 Въпрос към теб: Коя мечта заслужава да ѝ отделиш внимание днес?"],["Дървото","🌳","Дърво — корени и израстване","Дървото олицетворява семейство, връзка с корените и постепенно развитие. Както всяко дърво има нужда от време и грижа, така и важните ни планове растат най-добре с постоянство.","💌 Въпрос към теб: Какво искаш да развиваш с търпение?"],["Рибата","🐟","Риба — изобилие и възможности","Рибата в традиционното гледане на кафе се свързва с благополучие, плодотворни идеи и нови възможности. Символично тя напомня да забелязваш ценните неща, които вече имаш, и да се грижиш за плановете си.","💌 Въпрос към теб: Коя възможност заслужава вниманието ти?"],["Пръстенът","💍","Пръстен — обещания и връзки","Пръстенът символизира близост, доверие и поети ангажименти. Той може да те покани да помислиш за хората и обещанията, които имат особено значение за теб.","💌 Въпрос към теб: На коя важна връзка искаш да отделиш повече време?"],["Пеперудата","🦋","Пеперуда — преобразяване и свобода","Пеперудата е образ на лична промяна, обновление и лекота. Както тя преминава през различни етапи, така и човек може постепенно да открива нови страни от себе си.","💌 Въпрос към теб: Каква положителна промяна усещаш в себе си?"],["Слънцето","☀️","Слънце — радост и яснота","Слънцето символизира топлина, увереност и надежда. В едно символично тълкуване то напомня да оценяваш малките успехи и да споделяш светлината си с хората около теб.","💌 Въпрос към теб: Какво ти носи радост днес?"]];
+  const tap = document.getElementById('magic-coffee-tap');
+  const icon = document.getElementById('magic-coffee-symbol');
+  const caption = document.getElementById('magic-coffee-caption');
+  const result = document.getElementById('magic-coffee-reading');
+  const title = document.getElementById('magic-coffee-title');
+  const meaning = document.getElementById('magic-coffee-meaning');
+  const reflection = document.getElementById('magic-coffee-reflection');
+  if (!tap || !icon || !caption || !result || !title || !meaning || !reflection) return;
+  let remaining = [];
+  let lastIndex = -1;
+  function draw() {
+    if (!remaining.length) {
+      remaining = symbols.map((_, index) => index);
+      for (let i = remaining.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [remaining[i], remaining[j]] = [remaining[j], remaining[i]];
+      }
+      if (lastIndex !== -1 && remaining[remaining.length - 1] === lastIndex) {
+        const alternative = remaining.findIndex(index => index !== lastIndex);
+        [remaining[remaining.length - 1], remaining[alternative]] = [remaining[alternative], remaining[remaining.length - 1]];
+      }
+    }
+    const index = remaining.pop();
+    lastIndex = index;
+    const [name, emoji, heading, interpretation, question] = symbols[index];
+    icon.textContent = emoji;
+    icon.classList.remove('is-revealed');
+    void icon.offsetWidth;
+    icon.classList.add('is-revealed');
+    caption.textContent = 'В чашата се появи: ' + name;
+    title.textContent = heading;
+    meaning.textContent = interpretation;
+    reflection.textContent = question;
+    const firstDraw = result.hidden;
+    result.hidden = false;
+    if (firstDraw) {
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      result.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'nearest' });
+    }
+  }
+  tap.addEventListener('click', draw);
+})();
 </script>
 </body>
 </html>
