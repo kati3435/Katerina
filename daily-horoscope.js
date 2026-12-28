@@ -1,7 +1,21 @@
 (() => {
   const signs = document.querySelector('.daily-signs');
   const readings = document.querySelectorAll('#daily-reading article');
+  const share = document.querySelector('.daily-share');
+  const copy = share.querySelector('button');
+  const status = share.querySelector('[role=status]');
+  const fallback = share.querySelector('input');
+  const english = document.documentElement.lang === 'en';
+  const label = copy.textContent;
+  let directLink;
   function selectSign(index) {
+    const article = readings[index];
+    directLink = new URL('#' + article.id, document.querySelector('link[rel="canonical"]').href).href;
+    copy.textContent = label + ' · ' + article.querySelector('h3').textContent;
+    status.textContent = '';
+    fallback.hidden = true;
+    try { sessionStorage.setItem('daily-sign', String(index)); } catch (_) {}
+
     readings.forEach((entry, i) => {
       entry.hidden = i !== index;
       signs.children[i].setAttribute('aria-pressed', String(i === index));
@@ -17,13 +31,7 @@
     button.append(symbol, entry.querySelector('h3').textContent);
     button.addEventListener('click', () => {
       selectSign(i);
-      try {
-        sessionStorage.setItem('daily-sign', String(i));
-        // Preserve the section on language changes even after manual scrolling.
-        if (location.hash !== '#dneven-horoskop') {
-          history.replaceState(history.state, '', '#dneven-horoskop');
-        }
-      } catch (_) { /* Selection still works without browser storage. */ }
+      history.replaceState(history.state, '', '#' + entry.id);
     });
     signs.append(button);
   });
@@ -32,7 +40,36 @@
     const saved = Number(sessionStorage.getItem('daily-sign'));
     if (Number.isInteger(saved) && saved >= 0 && saved < readings.length) initial = saved;
   } catch (_) { /* Storage is optional. */ }
-  selectSign(initial);
+  function linkedSign() {
+    return Array.from(readings).findIndex(article => location.hash === '#' + article.id);
+  }
+  const requested = linkedSign();
+  selectSign(requested < 0 ? initial : requested);
+  window.addEventListener('hashchange', () => {
+    const index = linkedSign();
+    if (index < 0) return;
+    selectSign(index);
+    readings[index].scrollIntoView({ block: 'start' });
+  });
+
+  share.hidden = false;
+  copy.addEventListener('click', async () => {
+    const url = directLink;
+    try {
+      await navigator.clipboard.writeText(url);
+      if (directLink !== url) return;
+      fallback.hidden = true;
+      status.textContent = english ? 'Link copied!' : 'Линкът е копиран!';
+    } catch (_) {
+      if (directLink !== url) return;
+      status.textContent = english ? 'Copy the selected link below.' : 'Копирайте маркирания линк по-долу.';
+      fallback.value = url;
+      fallback.hidden = false;
+      fallback.focus();
+      fallback.select();
+    }
+  });
+
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
