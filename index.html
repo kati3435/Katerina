@@ -221,6 +221,31 @@
 .language-switch:focus-visible{outline:3px solid #975b21;outline-offset:2px}
 @media(max-width:820px){.header-inner .language-switch{margin-left:auto}.header-inner .mobile-toggle{margin-left:0}}
 </style>
+  <style>
+    @media(min-width:821px){
+      .site-header .nav{gap:clamp(9px,calc(6vw - 61px),26px)}
+    }
+    @media(min-width:821px) and (max-width:1160px){
+      .site-header .mobile-toggle{display:block}
+      .header-inner .language-switch{margin-left:auto}
+      .site-header .nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--cream);box-shadow:var(--shadow)}
+      .site-header .nav.is-open{display:flex}
+      .site-header .nav a{padding:10px;width:100%;text-align:center;font-size:14px}
+    }
+    @media(max-width:1160px){.site-header .nav{max-height:calc(100dvh - 80px);overflow:auto}}
+    #dneven-horoskop{scroll-margin-top:90px;max-width:960px}
+    #dneven-horoskop time{display:block;text-align:center;color:var(--wine);font-weight:bold;margin:10px 0 18px}
+    .daily-signs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+    .daily-signs button{background:var(--cream);border:1px solid var(--line);border-radius:14px;color:var(--wine-dark);font:inherit;font-weight:bold;cursor:pointer;padding:9px 0}
+    .daily-signs span{display:block;font:25px/1.2 serif;color:var(--gold)}
+    .daily-signs button:hover{border-color:var(--gold)}
+    .daily-signs button[aria-pressed=true]{background:var(--wine-dark);color:white}
+    .daily-signs button[aria-pressed=true] span{color:#ffdc95}
+    #daily-reading article{border:1px solid var(--line);background:var(--cream);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px clamp(16px,4vw,40px);margin-top:16px}
+    #daily-reading h3{margin:0 0 10px;text-align:center;color:var(--wine-dark);font:700 26px Georgia,serif}
+    #daily-reading p{line-height:1.75;margin:0}
+    @media(max-width:700px){.daily-signs{grid-template-columns:repeat(3,1fr);gap:6px}.daily-signs button{font-size:14px;padding:6px 0}}
+  </style>
 </head>
 <body>
   <svg class="svg-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -246,7 +271,7 @@
       <a class="language-switch" href="/en.html" hreflang="en" lang="en" aria-label="Switch to English" onclick="this.hash=location.hash"><span aria-hidden="true">🌐</span> EN</a>
       <button class="mobile-toggle" type="button" aria-label="Отвори менюто" aria-expanded="false" aria-controls="main-nav"><svg><use href="#i-menu"/></svg></button>
       <nav class="nav" id="main-nav" aria-label="Основно меню">
-        <a href="#nachalo">Начало</a><a href="#uslugi">Услуги</a><a href="#sanovnik">🌙 Съновник</a><a href="#izberi-karta">🔮 Карта</a><a href="#kak-raboti">Как работи</a><a href="#plashtane">Плащане</a><a href="#poruchai">Поръчай</a><a href="#vuprosi">Въпроси</a>
+        <a href="#nachalo">Начало</a><a href="#uslugi">Услуги</a><a href="#dneven-horoskop">Дневен хороскоп</a><a href="#sanovnik">🌙 Съновник</a><a href="#izberi-karta">🔮 Карта</a><a href="#kak-raboti">Как работи</a><a href="#plashtane">Плащане</a><a href="#poruchai">Поръчай</a><a href="#vuprosi">Въпроси</a>
       </nav>
     </div>
   </header>
@@ -365,6 +390,134 @@
 
 
     
+    <section class="section wrap" id="dneven-horoskop" aria-labelledby="daily-title">
+      <h2 class="section-title" id="daily-title"><span>✦</span> Дневен хороскоп <span>✦</span></h2>
+      <time datetime="2026-12-28">28 декември 2026 г.</time>
+      <div class="daily-signs" role="group" aria-label="Изберете зодия"></div>
+      <div id="daily-reading" aria-live="polite">
+          <article>
+            <h3>Овен</h3>
+            <p>Тригонът между Слънцето в десети дом и Луната в шести дом благоприятства професионалните Ви начинания.<br>
+              Днес ще впечатлите ръководството със способността си да организирате работата на целия екип.<br>
+              Квадратът между Меркурий в десети дом и Сатурн в първи дом обаче изисква дипломатичност при отстояването на личните Ви позиции.<br>
+              В любовта овладейте склонността си да налагате собствените си представи за съвместното бъдеще.<br>
+              Вечерната разходка ще Ви помогне да освободите натрупаното напрежение и да възстановите жизнеността си.</p>
+          </article>
+          <article>
+            <h3>Телец</h3>
+            <p>Хармонията между Слънцето в девети дом и Луната в пети дом събужда желанието Ви за романтични преживявания и нови знания.<br>
+              Необвързаните представители на знака могат да срещнат интересна личност по време на пътуване или културно събитие.<br>
+              Творческите занимания ще Ви подскажат оригинален начин да превърнете свое увлечение в допълнителен източник на доходи.<br>
+              Сатурн в дванадесети дом Ви подтиква да анализирате страховете, които ограничават личното Ви развитие.<br>
+              Отделете време за любима книга или занимание, което Ви носи истинско интелектуално удоволствие.</p>
+          </article>
+          <article>
+            <h3>Близнаци</h3>
+            <p>Семейните финансови въпроси ще изискват Вашата находчивост и умението Ви да съпоставяте различни предложения.<br>
+              Тригонът между Слънцето в осми дом и Луната в четвърти дом благоприятства решенията относно наследство, имущество и общи спестявания.<br>
+              Квадратът между Меркурий в осми дом и Сатурн в единадесети дом може да предизвика разногласия около финансирането на колективен проект.<br>
+              Уточнете писмено финансовите ангажименти на всеки участник, преди да вложите лични средства.<br>
+              Откровен разговор с близък роднина ще Ви помогне да разберете причините за отдавнашно семейно недоразумение.</p>
+          </article>
+          <article>
+            <h3>Рак</h3>
+            <p>Луната в трети дом засилва интуицията Ви и Ви помага да доловите неизказаните желания на любимия човек.<br>
+              Тригонът ѝ със Слънцето в седми дом създава прекрасни условия за помирение и обсъждане на съвместни планове.<br>
+              В професионален план влиятелна личност може да постави под въпрос някои от договореностите Ви с делови партньор.<br>
+              Подкрепете аргументите си с конкретни факти и запазете спокойствие дори при по-остра критика.<br>
+              Кратко посещение при брат, сестра или близък приятел ще внесе приятна промяна в ежедневието Ви.</p>
+          </article>
+          <article>
+            <h3>Лъв</h3>
+            <p>Слънцето в шести дом насочва амбициите Ви към подобряване на условията на труд и повишаване на личната ефективност.<br>
+              Благоприятният му тригон с Луната във втори дом Ви помага да откриете възможност за по-добро възнаграждение.<br>
+              Представете постиженията си с конкретни резултати, особено ако възнамерявате да преговаряте за увеличение на заплатата.<br>
+              При работа с чуждестранни партньори проверете внимателно терминологията и изискванията към документацията.<br>
+              Погрижете се за физическата си форма, като осигурите достатъчно движение и редовни почивки през деня.</p>
+          </article>
+          <article>
+            <h3>Дева</h3>
+            <p>Луната във Вашия първи дом изостря наблюдателността Ви и придава особена убедителност на личното Ви присъствие.<br>
+              Тригонът със Слънцето в пети дом насърчава романтичните инициативи и разкрива артистичната страна на характера Ви.<br>
+              Позволете си повече спонтанност в общуването с любимия човек и оставете настрана стремежа към съвършенство.<br>
+              Квадратът между Меркурий в пети дом и Сатурн в осми дом изисква предпазливост при рискови инвестиции и покупки на кредит.<br>
+              Посветете част от свободното си време на творчески проект, който отдавна очаква Вашето внимание.</p>
+          </article>
+          <article>
+            <h3>Везни</h3>
+            <p>Днес ще намерите най-голямо удовлетворение в спокойната домашна обстановка и близостта на хората, на които имате доверие.<br>
+              Тригонът между Слънцето в четвърти дом и Луната в дванадесети дом Ви помага да преодолеете стари емоционални огорчения.<br>
+              Квадратът между Меркурий в четвърти дом и Сатурн в седми дом може да изостри споровете с партньора относно семейните задължения.<br>
+              Предложете справедливо разпределение на отговорностите и изразете ясно собствените си потребности.<br>
+              Подредете кът за почивка у дома, където ще можете да се наслаждавате на тишина и уединение.</p>
+          </article>
+          <article>
+            <h3>Скорпион</h3>
+            <p>Вашата проницателност ще Ви помогне да откриете ценна възможност в привидно обикновен разговор с познат.<br>
+              Слънцето в трети дом образува тригон с Луната в единадесети дом и улеснява сътрудничеството с хора, които споделят Вашите интереси.<br>
+              Потърсете подкрепа за обществена инициатива или представете идея пред по-широка аудитория.<br>
+              В служебните отношения избягвайте саркастичните забележки, тъй като колега може да ги приеме като лична обида.<br>
+              Преразгледайте дневния си график и премахнете ангажиментите, които изчерпват силите Ви без съществена полза.</p>
+          </article>
+          <article>
+            <h3>Стрелец</h3>
+            <p>Тригонът между Слънцето във втори дом и Луната в десети дом свързва финансовите Ви перспективи с професионалната Ви репутация.<br>
+              Демонстрирайте практическата стойност на знанията си пред потенциален работодател или важен клиент.<br>
+              Квадратът между Меркурий във втори дом и Сатурн в пети дом Ви приканва да ограничите разходите за развлечения и скъпи подаръци.<br>
+              В романтичните отношения изпълнете дадено обещание, преди да правите нови планове за бъдещето.<br>
+              Определете конкретна сума, която можете да отделяте всеки месец за осъществяването на своя мечта.</p>
+          </article>
+          <article>
+            <h3>Козирог</h3>
+            <p>Слънцето във Вашия първи дом укрепва самоувереността Ви и подчертава естествените Ви лидерски качества.<br>
+              Неговият тригон с Луната в девети дом благоприятства академичните занимания, международните контакти и планирането на далечни пътувания.<br>
+              Квадратът между Меркурий в първи дом и Сатурн в четвърти дом обаче може да породи напрежение в отношенията с по-възрастен роднина.<br>
+              Изслушайте семейните опасения, преди да обявите окончателното си решение по важен личен въпрос.<br>
+              Запишете се за обучение, което ще разшири професионалните Ви хоризонти и ще подкрепи дългосрочните Ви амбиции.</p>
+          </article>
+          <article>
+            <h3>Водолей</h3>
+            <p>Денят Ви предоставя възможност да изследвате мотивите зад някои свои повтарящи се емоционални реакции.<br>
+              Тригонът между Слънцето в дванадесети дом и Луната в осми дом насърчава вътрешната промяна и задълбочава интимната близост.<br>
+              Споделете с партньора си притеснение, което досега сте предпочитали да запазите за себе си.<br>
+              При водене на делова кореспонденция проверявайте адресатите и съдържанието на съобщенията, особено когато обсъждате поверителни въпроси.<br>
+              Ограничете информационния шум вечерта и дайте на съзнанието си възможност да си почине.</p>
+          </article>
+          <article>
+            <h3>Риби</h3>
+            <p>Приятелският Ви кръг ще изиграе важна роля в развитието на личните и деловите Ви отношения.<br>
+              Тригонът между Слънцето в единадесети дом и Луната в седми дом благоприятства новите партньорства и укрепва доверието между влюбените.<br>
+              Приемете покана за обществено събитие, където можете да срещнете бъдещ съмишленик или романтичен партньор.<br>
+              Квадратът между Меркурий в единадесети дом и Сатурн във втори дом изисква да поставите ясни финансови граници в приятелските отношения.<br>
+              Преди да обещаете материална подкрепа на друг човек, преценете внимателно собствените си потребности и предстоящи плащания.</p>
+          </article>
+      </div>
+    </section>
+    <script>
+    (() => {
+      const signs = document.querySelector('.daily-signs');
+      const readings = document.querySelectorAll('#daily-reading article');
+      function selectSign(index) {
+        readings.forEach((entry, i) => {
+          entry.hidden = i !== index;
+          signs.children[i].setAttribute('aria-pressed', String(i === index));
+        });
+      }
+      readings.forEach((entry, i) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.setAttribute('aria-controls', 'daily-reading');
+        const symbol = document.createElement('span');
+        symbol.setAttribute('aria-hidden', 'true');
+        symbol.textContent = String.fromCodePoint(0x2648 + i, 0xfe0e);
+        button.append(symbol, entry.querySelector('h3').textContent);
+        button.addEventListener('click', () => selectSign(i));
+        signs.append(button);
+      });
+      selectSign(0);
+    })();
+    </script>
+
     <section class="section dream-section wrap" id="sanovnik" aria-labelledby="dream-title">
       <div class="dream-heading">
         <span class="dream-moon" aria-hidden="true">☾</span>
@@ -556,7 +709,7 @@
 
     <section class="legal-notes wrap" id="uslovia"><details><summary>Условия за заявка и информация за поверителност</summary><p><strong>Контакт:</strong> Катерина — <a href="mailto:magkaterina@abv.bg">magkaterina@abv.bg</a>. При заявка се събират име, имейл, избрана услуга, съобщение и снимки на чашата, ако ги прикачите. Данните се използват за отговор на запитването и за организиране на заявената услуга. Предоставят се на външния доставчик на формата <a href="https://formsubmit.app/" target="_blank" rel="noopener noreferrer">FormSubmit.app</a>, който обработва и съхранява изпратената информация според настройките на акаунта и собствените си условия. Формулярът сам по себе си не извършва плащане и не събира данни за банкови карти. Данните за банков превод се изпращат отделно по имейл след потвърждение. Цената и начинът на плащане се потвърждават по имейл. За достъп, корекция или изтриване на предоставени данни, както и за информация за срока на съхранение, пишете на посочения имейл. <a href="https://formsubmit.app/legal/dpa" target="_blank" rel="noopener noreferrer">Информация за обработването на данните от FormSubmit.app</a>.</p></details></section>
   </main>
-  <footer class="footer"><div class="wrap footer-inner"><a class="brand" href="#nachalo"><svg class="brand-icon"><use href="#i-cup"/></svg><span>Кафе и Таро<br><em>с Катерина</em></span></a><div class="footer-links"><p>✉ &nbsp; Имейл за връзка: <a href="mailto:magkaterina@abv.bg">magkaterina@abv.bg</a></p><a href="#sanovnik">Съновник</a><span> | </span><a href="#izberi-karta">Избери карта Таро</a><span> | </span><a href="#chasha-simvoli">Вълшебната чаша</a><span> | </span><a href="/sanovnik.html">Значение на сънищата</a><span> | </span><a href="#uslovia">Условия за поръчка</a><span> | </span><a href="#uslovia">Поверителност</a><span> | </span><a href="#social">Facebook и YouTube</a></div><span class="footer-heart">♡</span></div><p class="disclaimer wrap">* Цените са посочени в услугите. Начинът на плащане и срокът се уточняват при потвърждение на заявката. Услугите не заместват медицински, психологически, правен или финансов съвет.</p></footer>
+  <footer class="footer"><div class="wrap footer-inner"><a class="brand" href="#nachalo"><svg class="brand-icon"><use href="#i-cup"/></svg><span>Кафе и Таро<br><em>с Катерина</em></span></a><div class="footer-links"><p>✉ &nbsp; Имейл за връзка: <a href="mailto:magkaterina@abv.bg">magkaterina@abv.bg</a></p><a href="#dneven-horoskop">Дневен хороскоп</a><span> | </span><a href="#sanovnik">Съновник</a><span> | </span><a href="#izberi-karta">Избери карта Таро</a><span> | </span><a href="#chasha-simvoli">Вълшебната чаша</a><span> | </span><a href="/sanovnik.html">Значение на сънищата</a><span> | </span><a href="#uslovia">Условия за поръчка</a><span> | </span><a href="#uslovia">Поверителност</a><span> | </span><a href="#social">Facebook и YouTube</a></div><span class="footer-heart">♡</span></div><p class="disclaimer wrap">* Цените са посочени в услугите. Начинът на плащане и срокът се уточняват при потвърждение на заявката. Услугите не заместват медицински, психологически, правен или финансов съвет.</p></footer>
   <script>
 'use strict';
 // Заявките се изпращат до FormSubmit.app чрез HTTPS. Плащания не се обработват на сайта.
