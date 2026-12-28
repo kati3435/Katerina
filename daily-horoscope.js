@@ -10,7 +10,9 @@
   let directLink;
   function selectSign(index) {
     const article = readings[index];
-    directLink = new URL('#' + article.id, document.querySelector('link[rel="canonical"]').href).href;
+    const slug = article.id.slice('horoscope-'.length);
+    const path = '/share/' + (english ? 'en' : 'bg') + '/' + slug + '.html';
+    directLink = new URL(path, document.querySelector('link[rel="canonical"]').href).href;
     copy.setAttribute('aria-label', label + ' · ' + article.querySelector('h3').textContent);
     status.textContent = '';
     fallback.hidden = true;
