@@ -11,7 +11,7 @@
   function selectSign(index) {
     const article = readings[index];
     directLink = new URL('#' + article.id, document.querySelector('link[rel="canonical"]').href).href;
-    copy.textContent = label + ' · ' + article.querySelector('h3').textContent;
+    copy.setAttribute('aria-label', label + ' · ' + article.querySelector('h3').textContent);
     status.textContent = '';
     fallback.hidden = true;
     try { sessionStorage.setItem('daily-sign', String(index)); } catch (_) {}
