@@ -244,10 +244,37 @@
     #daily-reading article{border:1px solid var(--line);background:var(--cream);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px clamp(16px,4vw,40px);margin-top:16px}
     #daily-reading h3{margin:0 0 10px;text-align:center;color:var(--wine-dark);font:700 26px Georgia,serif}
     /* Four columns and three rows, starting with Aries. */
-    #daily-reading h3::before{
-      content:"";display:block;width:clamp(112px,28vw,184px);aspect-ratio:1;
-      margin:0 auto 4px;background:url("zodiac.webp") var(--sign-x) var(--sign-y) / 400% 300% no-repeat;
-      clip-path:circle(45% at 50% 49%);
+    .daily-portrait{
+      position:relative;width:clamp(148px,40vw,216px);aspect-ratio:1;margin:0 auto 8px;
+    }
+    .daily-portrait::before{
+      content:"";position:absolute;inset:0;
+      background:url("zodiac.webp?v=2") var(--sign-x) var(--sign-y) / 400% 300% no-repeat;
+      mask-image:radial-gradient(circle,#000 67%,transparent 71%);
+    }
+    /* Preserve the horns outside the Taurus frame. */
+    #daily-reading article:nth-child(2) .daily-portrait::before{mask-image:none;border-radius:8%}
+    .daily-portrait i{
+      position:absolute;opacity:0;color:#e3a238;font:24px/1 Georgia,serif;
+      text-shadow:0 0 4px #fff7cf,0 0 9px #f7bc54;pointer-events:none;
+    }
+    .daily-portrait i::before{content:"✦"}
+    .daily-portrait i:nth-child(1){left:2%;top:12%;--delay:.25s}
+    .daily-portrait i:nth-child(2){right:5%;top:4%;--delay:.62s;font-size:17px}
+    .daily-portrait i:nth-child(3){right:-5%;bottom:22%;--delay:.4s}
+    .daily-portrait i:nth-child(4){left:7%;bottom:5%;--delay:.85s;font-size:19px}
+    @media(prefers-reduced-motion:no-preference){
+      .daily-portrait.is-visible::before{animation:daily-arrive .95s ease-out both}
+      .daily-portrait.is-visible i{animation:daily-glint 1.15s ease-in-out var(--delay) 2}
+    }
+    @keyframes daily-arrive{
+      from{opacity:0;transform:scale(.88)}
+      75%{opacity:1;transform:scale(1.025)}
+      to{opacity:1;transform:scale(1)}
+    }
+    @keyframes daily-glint{
+      0%,100%{opacity:0;transform:scale(.45) rotate(-12deg)}
+      50%{opacity:1;transform:scale(1.1) rotate(8deg)}
     }
     #daily-reading p{line-height:1.75;margin:0}
     @media(max-width:700px){.daily-signs{grid-template-columns:repeat(3,1fr);gap:6px}.daily-signs button{font-size:14px;padding:6px 0}}
@@ -402,6 +429,7 @@
       <div class="daily-signs" role="group" aria-label="Изберете зодия"></div>
       <div id="daily-reading" aria-live="polite">
           <article style="--sign-x:0%;--sign-y:0%">
+            <div class="daily-portrait" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
             <h3>Овен</h3>
             <p>Тригонът между Слънцето в десети дом и Луната в шести дом благоприятства професионалните Ви начинания.<br>
               Днес ще впечатлите ръководството със способността си да организирате работата на целия екип.<br>
@@ -410,6 +438,7 @@
               Вечерната разходка ще Ви помогне да освободите натрупаното напрежение и да възстановите жизнеността си.</p>
           </article>
           <article style="--sign-x:33.333333%;--sign-y:0%">
+            <div class="daily-portrait" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
             <h3>Телец</h3>
             <p>Хармонията между Слънцето в девети дом и Луната в пети дом събужда желанието Ви за романтични преживявания и нови знания.<br>
               Необвързаните представители на знака могат да срещнат интересна личност по време на пътуване или културно събитие.<br>
@@ -418,6 +447,7 @@
               Отделете време за любима книга или занимание, което Ви носи истинско интелектуално удоволствие.</p>
           </article>
           <article style="--sign-x:66.666667%;--sign-y:0%">
+            <div class="daily-portrait" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
             <h3>Близнаци</h3>
             <p>Семейните финансови въпроси ще изискват Вашата находчивост и умението Ви да съпоставяте различни предложения.<br>
               Тригонът между Слънцето в осми дом и Луната в четвърти дом благоприятства решенията относно наследство, имущество и общи спестявания.<br>
@@ -426,6 +456,7 @@
               Откровен разговор с близък роднина ще Ви помогне да разберете причините за отдавнашно семейно недоразумение.</p>
           </article>
           <article style="--sign-x:100%;--sign-y:0%">
+            <div class="daily-portrait" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
             <h3>Рак</h3>
             <p>Луната в трети дом засилва интуицията Ви и Ви помага да доловите неизказаните желания на любимия човек.<br>
               Тригонът ѝ със Слънцето в седми дом създава прекрасни условия за помирение и обсъждане на съвместни планове.<br>
@@ -434,6 +465,7 @@
               Кратко посещение при брат, сестра или близък приятел ще внесе приятна промяна в ежедневието Ви.</p>
           </article>
           <article style="--sign-x:0%;--sign-y:50%">
+            <div class="daily-portrait" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
             <h3>Лъв</h3>
             <p>Слънцето в шести дом насочва амбициите Ви към подобряване на условията на труд и повишаване на личната ефективност.<br>
               Благоприятният му тригон с Луната във втори дом Ви помага да откриете възможност за по-добро възнаграждение.<br>
@@ -442,6 +474,7 @@
               Погрижете се за физическата си форма, като осигурите достатъчно движение и редовни почивки през деня.</p>
           </article>
           <article style="--sign-x:33.333333%;--sign-y:50%">
+            <div class="daily-portrait" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
             <h3>Дева</h3>
             <p>Луната във Вашия първи дом изостря наблюдателността Ви и придава особена убедителност на личното Ви присъствие.<br>
               Тригонът със Слънцето в пети дом насърчава романтичните инициативи и разкрива артистичната страна на характера Ви.<br>
@@ -450,6 +483,7 @@
               Посветете част от свободното си време на творчески проект, който отдавна очаква Вашето внимание.</p>
           </article>
           <article style="--sign-x:66.666667%;--sign-y:50%">
+            <div class="daily-portrait" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
             <h3>Везни</h3>
             <p>Днес ще намерите най-голямо удовлетворение в спокойната домашна обстановка и близостта на хората, на които имате доверие.<br>
               Тригонът между Слънцето в четвърти дом и Луната в дванадесети дом Ви помага да преодолеете стари емоционални огорчения.<br>
@@ -458,6 +492,7 @@
               Подредете кът за почивка у дома, където ще можете да се наслаждавате на тишина и уединение.</p>
           </article>
           <article style="--sign-x:100%;--sign-y:50%">
+            <div class="daily-portrait" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
             <h3>Скорпион</h3>
             <p>Вашата проницателност ще Ви помогне да откриете ценна възможност в привидно обикновен разговор с познат.<br>
               Слънцето в трети дом образува тригон с Луната в единадесети дом и улеснява сътрудничеството с хора, които споделят Вашите интереси.<br>
@@ -466,6 +501,7 @@
               Преразгледайте дневния си график и премахнете ангажиментите, които изчерпват силите Ви без съществена полза.</p>
           </article>
           <article style="--sign-x:0%;--sign-y:100%">
+            <div class="daily-portrait" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
             <h3>Стрелец</h3>
             <p>Тригонът между Слънцето във втори дом и Луната в десети дом свързва финансовите Ви перспективи с професионалната Ви репутация.<br>
               Демонстрирайте практическата стойност на знанията си пред потенциален работодател или важен клиент.<br>
@@ -474,6 +510,7 @@
               Определете конкретна сума, която можете да отделяте всеки месец за осъществяването на своя мечта.</p>
           </article>
           <article style="--sign-x:33.333333%;--sign-y:100%">
+            <div class="daily-portrait" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
             <h3>Козирог</h3>
             <p>Слънцето във Вашия първи дом укрепва самоувереността Ви и подчертава естествените Ви лидерски качества.<br>
               Неговият тригон с Луната в девети дом благоприятства академичните занимания, международните контакти и планирането на далечни пътувания.<br>
@@ -482,6 +519,7 @@
               Запишете се за обучение, което ще разшири професионалните Ви хоризонти и ще подкрепи дългосрочните Ви амбиции.</p>
           </article>
           <article style="--sign-x:66.666667%;--sign-y:100%">
+            <div class="daily-portrait" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
             <h3>Водолей</h3>
             <p>Денят Ви предоставя възможност да изследвате мотивите зад някои свои повтарящи се емоционални реакции.<br>
               Тригонът между Слънцето в дванадесети дом и Луната в осми дом насърчава вътрешната промяна и задълбочава интимната близост.<br>
@@ -490,6 +528,7 @@
               Ограничете информационния шум вечерта и дайте на съзнанието си възможност да си почине.</p>
           </article>
           <article style="--sign-x:100%;--sign-y:100%">
+            <div class="daily-portrait" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
             <h3>Риби</h3>
             <p>Приятелският Ви кръг ще изиграе важна роля в развитието на личните и деловите Ви отношения.<br>
               Тригонът между Слънцето в единадесети дом и Луната в седми дом благоприятства новите партньорства и укрепва доверието между влюбените.<br>
@@ -521,6 +560,18 @@
         signs.append(button);
       });
       selectSign(0);
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(entries => {
+          for (const entry of entries) {
+            entry.target.classList.toggle('is-visible', entry.intersectionRatio >= 0.25);
+          }
+        }, { threshold: 0.25 });
+        const artwork = new Image();
+        artwork.onload = () => {
+          readings.forEach(entry => observer.observe(entry.querySelector('.daily-portrait')));
+        };
+        artwork.src = 'zodiac.webp?v=2';
+      }
     })();
     </script>
 
