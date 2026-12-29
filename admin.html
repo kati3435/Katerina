@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Дневен хороскоп · Редакция | Катерина</title>
+<style>
+*{box-sizing:border-box}body{background:#fff8f1;color:#41232a;font:16px/1.5 system-ui;margin:auto;max-width:1000px;padding:20px}
+a{color:#762f49}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1,h2{font-family:Georgia,serif;color:#68253a}h1{font-size:clamp(26px,5vw,39px);margin:16px 0}
+form,section,dialog{background:white;border:1px solid #e8cdbb;border-radius:20px;padding:clamp(15px,3vw,32px);box-shadow:0 6px 24px #6330210a}
+form{margin:8vh auto;max-width:460px}form input{width:100%;margin:8px 0 16px}
+button,input,textarea,select{font:inherit;color:inherit;padding:10px 14px;border:1px solid #d5b9ab;border-radius:12px;background:white;max-width:100%}
+button{color:#68253a;font-weight:600;cursor:pointer}button:hover,button[aria-pressed=true]{background:#f7e5d7}
+.primary{color:white;background:#742f46;border-color:#742f46}.primary:hover{background:#572032}
+button:disabled{opacity:.55;cursor:wait}label{font-weight:600}small{color:#785356}#week{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:5px;margin:18px 0}
+#week button{padding:9px 3px}#fields{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(345px,100%),1fr))}
+textarea{width:100%;resize:vertical;display:block;margin-top:6px;line-height:1.55;font-weight:400}
+#status{position:sticky;top:4px;z-index:2;padding:10px;background:#fff0d9;border-radius:10px;font-weight:600}#status:empty{display:none}
+footer{padding:14px 0;position:sticky;bottom:0;background:#fffdfaf7;border-top:1px solid #ebd6c6;margin-top:18px}
+dialog{max-width:min(95vw,700px);color:inherit}dialog::backdrop{background:#32171a85}#sample{white-space:pre-line;overflow-wrap:anywhere}#portrait{width:155px;aspect-ratio:1;margin:auto;background:url('/zodiac.webp') no-repeat;background-size:400% 300%;border-radius:50%}
+</style>
+</head>
+<body>
+<header><a href="/#dneven-horoskop">← Кафе и Таро с Катерина</a><button id="logout" hidden>Изход</button></header>
+<h1>Дневен хороскоп</h1>
+<p id="status" role="status"></p>
+<form id="login">
+<h2>Вход за редактор</h2>
+<label>Ключ за достъп<input type="password" required autocomplete="current-password" id="key"></label>
+<button class="primary">Вход</button>
+</form>
+<section id="panel" hidden>
+<div class="row"><label>Дата <input id="date" type="date" min="2000-01-01" max="2099-12-31"></label>
+<label>Език <select id="lang"><option value="bg">Български</option><option value="en">English</option></select></label>
+<button id="reload">Зареди отново</button></div>
+<div id="week"></div>
+<h2 id="heading"></h2>
+<p id="state"></p>
+<p>Пишете по пет изречения за всяка зодия, всяко на нов ред. Запазете чернова, за да продължите по-късно. Публикуването засяга само избрания език.</p>
+<p><small>Сайтът сменя деня в полунощ по българско време. Насрочените прогнози се виждат от предходния ден в „Утре“. Изберете минала дата за достъп до архива.</small></p>
+<div id="fields"></div>
+<footer class="row"><button id="draft">Запази чернова</button><button id="preview">Преглед</button><button id="publish" class="primary">Публикувай</button></footer>
+<button id="withdraw" hidden>Свали от сайта и запази като чернова</button>
+</section>
+<dialog id="modal"><div class="row"><select id="sign" aria-label="Зодия"></select><button id="close">Затвори</button></div>
+<h2 id="previewDate"></h2><div id="portrait"></div><p id="sample"></p></dialog>
+<script src="/admin.js"></script>
+</body></html>

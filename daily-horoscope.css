@@ -61,3 +61,8 @@
 .daily-share button:hover{background:var(--wine)}
 .daily-share [role=status]:not(:empty){display:block;color:var(--wine-dark);margin:8px 0}
 .daily-share input{width:min(100%,520px);border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit}
+.daily-days{display:flex;justify-content:center;gap:6px;margin:12px auto 18px}
+.daily-days button{font:inherit;font-weight:bold;color:var(--wine-dark);background:var(--cream);padding:10px clamp(10px,3vw,24px);border:1px solid var(--line);border-radius:24px;cursor:pointer}
+.daily-days [aria-pressed=true]{background:var(--wine-dark);color:white}
+.daily-message{text-align:center;color:var(--wine-dark)}
+.daily-message:empty,#daily-reading p[hidden]{display:none}

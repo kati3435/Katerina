@@ -1,0 +1,126 @@
+{
+  "bg": [
+    {
+      "slug": "aries",
+      "name": "Овен",
+      "text": "Тригонът между Слънцето в десети дом и Луната в шести дом благоприятства професионалните Ви начинания.\nДнес ще впечатлите ръководството със способността си да организирате работата на целия екип.\nКвадратът между Меркурий в десети дом и Сатурн в първи дом обаче изисква дипломатичност при отстояването на личните Ви позиции.\nВ любовта овладейте склонността си да налагате собствените си представи за съвместното бъдеще.\nВечерната разходка ще Ви помогне да освободите натрупаното напрежение и да възстановите жизнеността си."
+    },
+    {
+      "slug": "taurus",
+      "name": "Телец",
+      "text": "Хармонията между Слънцето в девети дом и Луната в пети дом събужда желанието Ви за романтични преживявания и нови знания.\nНеобвързаните представители на знака могат да срещнат интересна личност по време на пътуване или културно събитие.\nТворческите занимания ще Ви подскажат оригинален начин да превърнете свое увлечение в допълнителен източник на доходи.\nСатурн в дванадесети дом Ви подтиква да анализирате страховете, които ограничават личното Ви развитие.\nОтделете време за любима книга или занимание, което Ви носи истинско интелектуално удоволствие."
+    },
+    {
+      "slug": "gemini",
+      "name": "Близнаци",
+      "text": "Семейните финансови въпроси ще изискват Вашата находчивост и умението Ви да съпоставяте различни предложения.\nТригонът между Слънцето в осми дом и Луната в четвърти дом благоприятства решенията относно наследство, имущество и общи спестявания.\nКвадратът между Меркурий в осми дом и Сатурн в единадесети дом може да предизвика разногласия около финансирането на колективен проект.\nУточнете писмено финансовите ангажименти на всеки участник, преди да вложите лични средства.\nОткровен разговор с близък роднина ще Ви помогне да разберете причините за отдавнашно семейно недоразумение."
+    },
+    {
+      "slug": "cancer",
+      "name": "Рак",
+      "text": "Луната в трети дом засилва интуицията Ви и Ви помага да доловите неизказаните желания на любимия човек.\nТригонът ѝ със Слънцето в седми дом създава прекрасни условия за помирение и обсъждане на съвместни планове.\nВ професионален план влиятелна личност може да постави под въпрос някои от договореностите Ви с делови партньор.\nПодкрепете аргументите си с конкретни факти и запазете спокойствие дори при по-остра критика.\nКратко посещение при брат, сестра или близък приятел ще внесе приятна промяна в ежедневието Ви."
+    },
+    {
+      "slug": "leo",
+      "name": "Лъв",
+      "text": "Слънцето в шести дом насочва амбициите Ви към подобряване на условията на труд и повишаване на личната ефективност.\nБлагоприятният му тригон с Луната във втори дом Ви помага да откриете възможност за по-добро възнаграждение.\nПредставете постиженията си с конкретни резултати, особено ако възнамерявате да преговаряте за увеличение на заплатата.\nПри работа с чуждестранни партньори проверете внимателно терминологията и изискванията към документацията.\nПогрижете се за физическата си форма, като осигурите достатъчно движение и редовни почивки през деня."
+    },
+    {
+      "slug": "virgo",
+      "name": "Дева",
+      "text": "Луната във Вашия първи дом изостря наблюдателността Ви и придава особена убедителност на личното Ви присъствие.\nТригонът със Слънцето в пети дом насърчава романтичните инициативи и разкрива артистичната страна на характера Ви.\nПозволете си повече спонтанност в общуването с любимия човек и оставете настрана стремежа към съвършенство.\nКвадратът между Меркурий в пети дом и Сатурн в осми дом изисква предпазливост при рискови инвестиции и покупки на кредит.\nПосветете част от свободното си време на творчески проект, който отдавна очаква Вашето внимание."
+    },
+    {
+      "slug": "libra",
+      "name": "Везни",
+      "text": "Днес ще намерите най-голямо удовлетворение в спокойната домашна обстановка и близостта на хората, на които имате доверие.\nТригонът между Слънцето в четвърти дом и Луната в дванадесети дом Ви помага да преодолеете стари емоционални огорчения.\nКвадратът между Меркурий в четвърти дом и Сатурн в седми дом може да изостри споровете с партньора относно семейните задължения.\nПредложете справедливо разпределение на отговорностите и изразете ясно собствените си потребности.\nПодредете кът за почивка у дома, където ще можете да се наслаждавате на тишина и уединение."
+    },
+    {
+      "slug": "scorpio",
+      "name": "Скорпион",
+      "text": "Вашата проницателност ще Ви помогне да откриете ценна възможност в привидно обикновен разговор с познат.\nСлънцето в трети дом образува тригон с Луната в единадесети дом и улеснява сътрудничеството с хора, които споделят Вашите интереси.\nПотърсете подкрепа за обществена инициатива или представете идея пред по-широка аудитория.\nВ служебните отношения избягвайте саркастичните забележки, тъй като колега може да ги приеме като лична обида.\nПреразгледайте дневния си график и премахнете ангажиментите, които изчерпват силите Ви без съществена полза."
+    },
+    {
+      "slug": "sagittarius",
+      "name": "Стрелец",
+      "text": "Тригонът между Слънцето във втори дом и Луната в десети дом свързва финансовите Ви перспективи с професионалната Ви репутация.\nДемонстрирайте практическата стойност на знанията си пред потенциален работодател или важен клиент.\nКвадратът между Меркурий във втори дом и Сатурн в пети дом Ви приканва да ограничите разходите за развлечения и скъпи подаръци.\nВ романтичните отношения изпълнете дадено обещание, преди да правите нови планове за бъдещето.\nОпределете конкретна сума, която можете да отделяте всеки месец за осъществяването на своя мечта."
+    },
+    {
+      "slug": "capricorn",
+      "name": "Козирог",
+      "text": "Слънцето във Вашия първи дом укрепва самоувереността Ви и подчертава естествените Ви лидерски качества.\nНеговият тригон с Луната в девети дом благоприятства академичните занимания, международните контакти и планирането на далечни пътувания.\nКвадратът между Меркурий в първи дом и Сатурн в четвърти дом обаче може да породи напрежение в отношенията с по-възрастен роднина.\nИзслушайте семейните опасения, преди да обявите окончателното си решение по важен личен въпрос.\nЗапишете се за обучение, което ще разшири професионалните Ви хоризонти и ще подкрепи дългосрочните Ви амбиции."
+    },
+    {
+      "slug": "aquarius",
+      "name": "Водолей",
+      "text": "Денят Ви предоставя възможност да изследвате мотивите зад някои свои повтарящи се емоционални реакции.\nТригонът между Слънцето в дванадесети дом и Луната в осми дом насърчава вътрешната промяна и задълбочава интимната близост.\nСподелете с партньора си притеснение, което досега сте предпочитали да запазите за себе си.\nПри водене на делова кореспонденция проверявайте адресатите и съдържанието на съобщенията, особено когато обсъждате поверителни въпроси.\nОграничете информационния шум вечерта и дайте на съзнанието си възможност да си почине."
+    },
+    {
+      "slug": "pisces",
+      "name": "Риби",
+      "text": "Приятелският Ви кръг ще изиграе важна роля в развитието на личните и деловите Ви отношения.\nТригонът между Слънцето в единадесети дом и Луната в седми дом благоприятства новите партньорства и укрепва доверието между влюбените.\nПриемете покана за обществено събитие, където можете да срещнете бъдещ съмишленик или романтичен партньор.\nКвадратът между Меркурий в единадесети дом и Сатурн във втори дом изисква да поставите ясни финансови граници в приятелските отношения.\nПреди да обещаете материална подкрепа на друг човек, преценете внимателно собствените си потребности и предстоящи плащания."
+    }
+  ],
+  "en": [
+    {
+      "slug": "aries",
+      "name": "Aries",
+      "text": "The Sun in your tenth house forms a trine with the Moon in your sixth, favouring your professional ambitions.\nYour ability to organise the whole team’s work could impress your managers today.\nMercury in your tenth house squares Saturn in your first, so choose your words carefully when defending your position.\nIn love, give your partner room to share their own vision of your future together.\nAn evening walk can help you unwind and regain your energy."
+    },
+    {
+      "slug": "taurus",
+      "name": "Taurus",
+      "text": "The Sun in your ninth house and the Moon in your fifth stir your appetite for romance and discovery.\nIf you are single, you may meet someone intriguing on a trip or at a cultural event.\nA creative pursuit could give you a fresh idea for turning a favourite pastime into a source of extra income.\nSaturn in your twelfth house invites you to examine the fears that hold you back.\nMake time for a favourite book or an activity that truly engages your mind."
+    },
+    {
+      "slug": "gemini",
+      "name": "Gemini",
+      "text": "Family finances call for your resourcefulness and your ability to weigh competing offers.\nThe trine between the Sun in your eighth house and the Moon in your fourth favours decisions about inheritance, property and shared savings.\nMercury in your eighth house squares Saturn in your eleventh, which may spark disagreement about funding a group project.\nPut everyone’s financial commitments in writing before contributing your own money.\nA candid conversation with a relative could shed light on a long-standing family misunderstanding."
+    },
+    {
+      "slug": "cancer",
+      "name": "Cancer",
+      "text": "The Moon in your third house sharpens your intuition and helps you sense what your partner may hesitate to say.\nIts trine with the Sun in your seventh house offers a welcome chance to make peace and plan your future together.\nAt work, someone influential may question an agreement you made with a business partner.\nSupport your case with specific facts and keep your composure even if the criticism stings.\nA short visit to a sibling or close friend could bring a welcome change to your routine."
+    },
+    {
+      "slug": "leo",
+      "name": "Leo",
+      "text": "The Sun in your sixth house directs your ambition towards improving your working conditions and making better use of your time.\nIts trine with the Moon in your second house helps you spot an opportunity to earn more.\nShow what you have achieved with concrete results, especially if you plan to ask for a pay rise.\nWhen working with partners abroad, double-check the terminology and paperwork requirements.\nLook after your fitness by making time for movement and regular breaks throughout the day."
+    },
+    {
+      "slug": "virgo",
+      "name": "Virgo",
+      "text": "The Moon in your first house heightens your powers of observation and lends weight to your words.\nIts trine with the Sun in your fifth house encourages you to take the lead in romance and express your artistic side.\nLeave a little room for spontaneity with your partner and let go of the urge to make everything perfect.\nMercury in your fifth house squares Saturn in your eighth, calling for caution with speculative investments and purchases on credit.\nSpend some of your free time on a creative project you have long wanted to revisit."
+    },
+    {
+      "slug": "libra",
+      "name": "Libra",
+      "text": "Today you may find the greatest pleasure in a quiet home and the company of people you trust.\nThe trine between the Sun in your fourth house and the Moon in your twelfth helps you work through old hurts.\nMercury in your fourth house squares Saturn in your seventh, which could intensify a disagreement with your partner over household duties.\nSuggest a fair way to share responsibilities and explain clearly what you need.\nCreate a quiet corner at home where you can rest and enjoy some time alone."
+    },
+    {
+      "slug": "scorpio",
+      "name": "Scorpio",
+      "text": "Your insight could help you recognise a valuable opportunity in a casual conversation with an acquaintance.\nThe Sun in your third house forms a trine with the Moon in your eleventh, making it easier to collaborate with people who share your interests.\nSeek support for a community initiative or present an idea to a wider audience.\nAvoid sarcasm at work today, as a colleague may take a remark personally.\nReview your schedule and drop commitments that drain your energy while offering little in return."
+    },
+    {
+      "slug": "sagittarius",
+      "name": "Sagittarius",
+      "text": "The trine between the Sun in your second house and the Moon in your tenth links your financial prospects to your professional reputation.\nShow a prospective employer or an important client how you put your knowledge to practical use.\nMercury in your second house squares Saturn in your fifth, urging restraint in spending on entertainment and expensive gifts.\nIn your love life, honour a promise before making new plans for the future.\nDecide how much you can set aside each month to bring a personal dream within reach."
+    },
+    {
+      "slug": "capricorn",
+      "name": "Capricorn",
+      "text": "The Sun in your first house strengthens your confidence and brings out your natural leadership skills.\nIts trine with the Moon in your ninth house favours academic pursuits, international contacts and plans for long-distance travel.\nMercury in your first house squares Saturn in your fourth, which may create tension with an older relative.\nHear your family’s concerns before announcing a final decision on an important personal matter.\nChoose a course that broadens your professional horizons and supports your long-term ambitions."
+    },
+    {
+      "slug": "aquarius",
+      "name": "Aquarius",
+      "text": "Today offers a chance to explore what lies behind some of your recurring emotional reactions.\nThe trine between the Sun in your twelfth house and the Moon in your eighth encourages inner change and deepens intimacy.\nShare a concern with your partner that you have so far kept to yourself.\nCheck the recipients and wording of business messages carefully, particularly when discussing confidential matters.\nStep away from the news and notifications this evening to give your mind a rest."
+    },
+    {
+      "slug": "pisces",
+      "name": "Pisces",
+      "text": "Your circle of friends may play an important part in both your personal life and your business relationships.\nThe trine between the Sun in your eleventh house and the Moon in your seventh favours new partnerships and strengthens trust between lovers.\nAccept an invitation to a social event where you might meet a future collaborator or romantic partner.\nMercury in your eleventh house squares Saturn in your second, calling for clear financial boundaries with friends.\nBefore promising financial help to someone else, consider your own needs and upcoming expenses."
+    }
+  ]
+}

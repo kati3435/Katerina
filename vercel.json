@@ -1,0 +1,6 @@
+{
+  "routes": [
+    { "src": "/share/(bg|en)/([a-z]+)\\.html", "dest": "/api/forecast?card=$2&lang=$1" },
+    { "handle": "filesystem" }
+  ]
+}
