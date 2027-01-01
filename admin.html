@@ -22,17 +22,39 @@ textarea{width:100%;resize:vertical;display:block;margin-top:6px;line-height:1.5
 #status{position:sticky;top:4px;z-index:2;padding:10px;background:#fff0d9;border-radius:10px;font-weight:600}#status:empty{display:none}
 footer{padding:14px 0;position:sticky;bottom:0;background:#fffdfaf7;border-top:1px solid #ebd6c6;margin-top:18px}
 dialog{max-width:min(95vw,700px);color:inherit}dialog::backdrop{background:#32171a85}#sample{white-space:pre-line;overflow-wrap:anywhere}#portrait{width:155px;aspect-ratio:1;margin:auto;background:url('/zodiac.webp') no-repeat;background-size:400% 300%;border-radius:50%}
+
+fieldset{border:0;padding:0;min-width:0;margin:0}
+.remember{display:flex;align-items:center;gap:8px}
+.remember input{width:20px;height:20px;margin:0;accent-color:#68253a}
+#credentials .row{margin-top:20px}
+#recovery{display:block;overflow-wrap:anywhere;font-size:18px;padding:18px;border-radius:12px;background:#fff2df;user-select:all}
 </style>
 </head>
 <body>
 <header><a href="/#dneven-horoskop">← Кафе и Таро с Катерина</a><button id="logout" hidden>Изход</button></header>
 <h1>Дневен хороскоп</h1>
 <p id="status" role="status"></p>
-<form id="login">
-<h2>Вход за редактор</h2>
-<label>Ключ за достъп<input type="password" required autocomplete="current-password" id="key"></label>
-<button class="primary">Вход</button>
+<form id="login" method="post">
+<h2 id="loginTitle">Вход за редактор</h2>
+<p id="hint">Проверка на достъпа…</p>
+<fieldset id="credentials" disabled>
+<label>Имейл<input type="email" required autocomplete="username" id="email" name="email"></label>
+<label id="codeRow" hidden><span id="codeLabel">Код за активиране</span><input id="code" type="password" autocomplete="off" maxlength="128" disabled></label>
+<label><span id="passwordLabel">Парола</span><input type="password" required autocomplete="current-password" id="password" minlength="15" maxlength="256"></label>
+<label id="confirmRow" hidden>Повторете паролата<input type="password" autocomplete="new-password" id="repeat" disabled></label>
+<label class="remember"><input id="remember" type="checkbox"> Запомни ме за 30 дни</label>
+<small>Използвайте тази опция само на лично устройство.</small>
+<div class="row"><button id="submit" class="primary">Вход</button><button type="button" id="forgot" hidden>Забравена парола</button></div>
+</fieldset>
 </form>
+<section id="backup" hidden>
+<h2>Запазете резервния код</h2>
+<p>Ще Ви трябва, ако забравите паролата си. Запазете го в мениджър на пароли или на сигурно място. При следващо влизане няма да можете да го видите отново.</p>
+<code id="recovery"></code>
+<p id="copyMessage" role="status"></p>
+<div class="row"><button id="copyCode">Копирай кода</button><button id="continue" class="primary">Запазих кода · Продължи</button></div>
+</section>
+
 <section id="panel" hidden>
 <div class="row"><label>Дата <input id="date" type="date" min="2000-01-01" max="2099-12-31"></label>
 <label>Език <select id="lang"><option value="bg">Български</option><option value="en">English</option></select></label>
@@ -48,5 +70,5 @@ dialog{max-width:min(95vw,700px);color:inherit}dialog::backdrop{background:#3217
 </section>
 <dialog id="modal"><div class="row"><select id="sign" aria-label="Зодия"></select><button id="close">Затвори</button></div>
 <h2 id="previewDate"></h2><div id="portrait"></div><p id="sample"></p></dialog>
-<script src="/admin.js"></script>
+<script src="/admin.js?v=2"></script>
 </body></html>

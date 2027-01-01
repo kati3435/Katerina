@@ -1,4 +1,5 @@
-const {today,valid,allowed,authorised,initial,update,card,seed}=require('../lib/calendar');
+const {today,valid,allowed,initial,update,card,seed}=require('../lib/calendar');
+const {canEdit,trusted}=require('../lib/editor');
 const file=(lang,date)=>'forecasts/'+lang+'/'+date+'.json';
 
 async function read(storage, lang,date) {
@@ -15,7 +16,7 @@ module.exports=async function handler(req,res) {
   let date=req.query.date || now;
   const admin=req.method==='POST';
   if(!admin && !['GET','HEAD'].includes(req.method)) return res.status(405).end();
-  if(admin && !authorised(req.headers.authorization)) return res.status(401).end();
+  if(admin && !trusted(req)) return res.status(401).end();
   if(!['bg','en'].includes(lang) || !valid(date)) return res.status(400).end();
   if(slug && !seed[lang].some(item=>item.slug===slug)) return res.status(404).end();
   if(!admin && !allowed(date,now)){
@@ -25,6 +26,7 @@ module.exports=async function handler(req,res) {
   const showCard=lines=>{res.setHeader('Content-Type','text/html; charset=utf-8');return res.status(200).send(card(lang,slug,date,lines,date!==now));};
   try {
     const storage=await import('@vercel/blob');
+    if(admin && !await canEdit(req,storage)) return res.status(401).end();
     const record=await read(storage,lang,date);
     if(!admin){
       if(slug) return showCard(record.published);

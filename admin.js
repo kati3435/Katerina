@@ -6,7 +6,7 @@ const names={
 };
 const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Sofia'}).format(new Date());
 const display=(date,options={dateStyle:'long'})=>new Intl.DateTimeFormat('bg-BG',{...options,timeZone:'UTC'}).format(new Date(date));
-let key='', date=today(), lang='bg', record, dirty=false, busy=false;
+let date=today(), lang='bg', record, dirty=false, busy=false;
 const entries=()=>Array.from($('fields').querySelectorAll('textarea'),el=>el.value);
 const message=text=>$('status').textContent=text;
 const discard=()=>!dirty || confirm('Имате незапазени промени. Да продължа ли без запазване?');
@@ -52,16 +52,17 @@ function render(){
 async function request(action,d=date,l=lang){
   if(busy) return;
   busy=true;
-  document.querySelectorAll('button,input,select,textarea').forEach(el=>el.disabled=true);
+  $('panel').querySelectorAll('button,input,select,textarea').forEach(el=>el.disabled=true);
   message(action==='read'?'Зареждане…':'Запазване…');
   try{
     const body=action==='read'?{action}:{action,version:record.version,entries:entries()};
     const result=await fetch('/api/forecast?date='+d+'&lang='+l,{
-      method:'POST',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},
+      method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify(body)
     });
+    if(result.status===401) setMode("login");
     if(!result.ok) throw Error(({
-      401:'Невалиден ключ за достъп.',
+      401:'Влезте отново, за да запазите промените си.',
       409:'Има по-нова версия. Копирайте промените си преди да заредите отново.',
       422:'Попълнете точно пет непразни реда за всеки знак.'
     })[result.status] || 'Заявката не успя. Опитайте отново.');
@@ -71,10 +72,10 @@ async function request(action,d=date,l=lang){
     message(action==='read'?'':'Готово за '+display(date)+' · '+$('state').textContent);
   }catch(error){
     message(error.message);
-    if(!record) key='';
+    if(!record && $('login').hidden) setMode('login');
   }finally{
     $('date').value=date;$('lang').value=lang;
-    document.querySelectorAll('button,input,select,textarea').forEach(el=>el.disabled=false);
+    $('panel').querySelectorAll('button,input,select,textarea').forEach(el=>el.disabled=false);
     busy=false;
   }
 }
@@ -82,15 +83,95 @@ function load(d,l){
   if(d && $('date').validity.valid && discard()) request('read',d,l);
   else {$('date').value=date;$('lang').value=lang;}
 }
-$('login').onsubmit=e=>{
-  e.preventDefault();key=$('key').value.trim();$('key').value='';request('read');
+let mode='login';
+const api=async payload=>{
+  const response=await fetch('/api/editor',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(payload),cache:'no-store'});
+  if(!response.ok) throw Error(({
+    401:mode==='login'?'Проверете имейла и паролата.':'Проверете имейла и кода. Кодът може да е използван или изтекъл.',
+    409:'Друга промяна е запазена. Презаредете страницата.',
+    422:'Паролата трябва да съдържа поне 15 знака.',
+    429:'Твърде много опити. Опитайте отново след 5 минути.'
+  })[response.status] || 'Входът е временно недостъпен. Презаредете страницата.');
+  return response.status===204?{}:response.json();
 };
-$('logout').onclick=()=>{
+function setMode(next){
+  mode=next;
+  const login=mode==='login', first=mode==='activate';
+  $('login').hidden=false;
+  $('credentials').disabled=false;
+  $('codeRow').hidden=$('confirmRow').hidden=login;
+  $('code').disabled=$('repeat').disabled=login;
+  $('code').required=$('repeat').required=!login;
+  $('password').value=$('repeat').value=$('code').value='';
+  $('password').autocomplete=login?'current-password':'new-password';
+  $('passwordLabel').textContent=login?'Парола':'Нова парола · поне 15 знака';
+  $('loginTitle').textContent=login?'Вход за редактор':first?'Първи вход':'Нова парола';
+  $('codeLabel').textContent=first?'Еднократен код за активиране':'Резервен код';
+  $('hint').textContent=login?'Влезте с имейла и паролата за хороскопите.':first?
+    'Въведете кода от личния файл за активиране и изберете парола за панела.':
+    'Използвайте резервния код, който запазихте при настройката. Смяната на паролата ще прекрати всички стари сесии.';
+  $('forgot').hidden=first;
+  $('forgot').textContent=login?'Забравена парола':'Към входа';
+  $('submit').textContent=login?'Вход':first?'Създай парола':'Смени паролата';
+}
+$('forgot').onclick=()=>{message('');setMode(mode==='login'?'recover':'login');};
+$('login').onsubmit=async e=>{
+  e.preventDefault();
+  if($('credentials').disabled) return;
+  if(mode!=='login' && $('password').value!==$('repeat').value){
+    message('Паролите не съвпадат.');return;
+  }
+  const recovery=mode==='login'?undefined:Array.from(crypto.getRandomValues(new Uint8Array(24)),
+    b=>b.toString(16).padStart(2,'0')).join('');
+  $('credentials').disabled=true;
+  message('Проверка…');
+  try{
+    await api({action:mode,email:$('email').value,password:$('password').value,
+      code:$('code').value.trim(),recovery,remember:$('remember').checked});
+    $('login').reset();
+    $('login').hidden=true;
+    message('');
+    if(recovery){
+      $('backup').hidden=false;
+      $('recovery').textContent=recovery;
+      dirty=true;
+    }else resume();
+  }catch(error){message(error.message);}
+  finally{$('credentials').disabled=false;}
+};
+$('copyCode').onclick=async()=>{
+  try{
+    await navigator.clipboard.writeText($('recovery').textContent);
+    $('copyMessage').textContent='Кодът е копиран. Запазете го на сигурно място.';
+  }catch{$('copyMessage').textContent='Маркирайте кода и го копирайте ръчно.';}
+};
+$('continue').onclick=()=>{
+  dirty=false;
+  $('recovery').textContent='';
+  $('backup').hidden=true;
+  resume();
+};
+function resume(){
+  $('login').hidden=true;
+  $('logout').hidden=false;
+  if(!record) request('read');
+  else message('Влязохте отново. Можете да запазите промените си.');
+}
+$('logout').onclick=async()=>{
   if(!discard()) return;
-  dirty=false;key='';record=null;
-  $('fields').replaceChildren();
-  location.reload();
+  try{
+    await api({action:'logout'});
+    dirty=false;record=null;
+    $('fields').replaceChildren();
+    $('panel').hidden=true;
+    location.reload();
+  }catch{message('Не успяхме да Ви отпишем. Опитайте отново.');}
 };
+api({action:'status'}).then(data=>{
+  if(data.signedIn) resume();
+  else setMode(data.setup?'activate':'login');
+}).catch(error=>{$('hint').textContent=error.message;});
 $('date').onchange=()=>load($('date').value,lang);
 $('lang').onchange=()=>load(date,$('lang').value);
 $('reload').onclick=()=>load(date,lang);
