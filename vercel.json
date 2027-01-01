@@ -1,7 +1,7 @@
 {
   "routes": [
     {
-      "src": "/admin\\.html",
+      "src": "/(admin|content)\\.html",
       "headers": {
         "X-Frame-Options": "DENY",
         "Content-Security-Policy": "frame-ancestors 'none'",
@@ -14,7 +14,28 @@
       "dest": "/api/forecast?card=$2&lang=$1"
     },
     {
+      "src": "/(index\\.html)?",
+      "dest": "/api/site?view=home&lang=bg"
+    },
+    {
+      "src": "/en\\.html",
+      "dest": "/api/site?view=home&lang=en"
+    },
+    {
+      "src": "/sitemap\\.xml",
+      "dest": "/api/site?view=map"
+    },
+    {
+      "src": "/(bg|en)/([a-z0-9-]+)",
+      "dest": "/api/site?view=page&lang=$1&slug=$2"
+    },
+    {
       "handle": "filesystem"
     }
-  ]
+  ],
+  "functions": {
+    "api/site.js": {
+      "includeFiles": "{index.html,en.html,sitemap.xml}"
+    }
+  }
 }

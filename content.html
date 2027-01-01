@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Публикации и услуги | Катерина</title>
+<link rel="stylesheet" href="/reading.css">
+</head><body>
+<header><a href="/admin.html">← Панел и хороскопи</a><a href="/">Сайт</a></header>
+<p id="status" role="status">Зареждане…</p>
+<main hidden id="panel">
+<article>
+<h1>Публикации и услуги</h1>
+<div class="row"><label>Раздел<select id="kind"><option value="article">Статии</option><option value="dream">Съновник</option><option value="service">Услуги и цени</option></select></label>
+<label>Език<select id="lang"><option value="bg">Български</option><option value="en">English</option></select></label></div>
+<label>Създайте или редактирайте<select id="list"></select></label>
+<p id="help"></p>
+<label>Заглавие или име<input id="title" maxlength="110"></label>
+<label>Адрес на страницата <small id="prefix"></small><input id="slug" maxlength="85" placeholder="naprimer-simvoli-v-kafeto"></label>
+<small>Използвайте малки латински букви, цифри и тирета. Адресът остава постоянен след първия запис. За превод използвайте същия адрес на другия език.</small>
+<label>Кратко описание<textarea id="summary" rows="3" maxlength="330"></textarea></label>
+<div id="cost" hidden>
+<label>Цена в евро<input type="number" min="0.01" max="99999.99" step="0.01" id="price"></label>
+<label><input type="checkbox" id="photo"> Изисква снимки на чашата</label>
+<small>Цената и изискването за снимки важат и за услугата със същия адрес на другия език. За услугите краткото описание е задължително при публикуване.</small>
+</div>
+<label>Подробен текст<textarea id="body" rows="12" maxlength="20000"></textarea></label>
+<small>Отделяйте абзаците с празен ред. За подзаглавие напишете кратък ред непосредствено над абзаца. При услугите подробният текст е по избор.</small>
+<p class="row"><button id="draft">Запази чернова</button><button id="preview">Преглед</button><button id="publish" class="primary">Публикувай</button></p>
+<div class="row"><button id="withdraw" hidden>Свали от сайта</button><a id="open" target="_blank" rel="noopener" hidden>Виж публикацията ↗</a></div>
+</article></main>
+<dialog id="modal"><button id="close">Затвори</button><h2 id="previewTitle"></h2><p id="previewText"></p></dialog>
+<script src="/content.js"></script>
+</body></html>
