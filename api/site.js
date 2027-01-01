@@ -10,7 +10,7 @@ module.exports=async function handler(req,res){
     const storage=await import('@vercel/blob');
     if(admin && !await canEdit(req,storage))return res.status(401).end();
     const data=await storage.get(file,{access:'private',useCache:false});
-    const records=data?await new Response(data.stream).json():pub.initial();
+    const records=data?pub.migrate(await new Response(data.stream).json()):pub.initial();
     let version=data?data.blob.etag:'';
     if(admin){
       const input=req.body||{};
