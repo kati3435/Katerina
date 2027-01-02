@@ -1,4 +1,17 @@
-# Netlify serves the existing static website directly from the repository root.
-# No build command or paid services are required.
 [build]
-  publish = "."
+  command = "node netlify/build.cjs"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  node_bundler = "esbuild"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
